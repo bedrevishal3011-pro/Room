@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Admin – Room Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d3b3c">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="room-status.css">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#162322;
+  --mut:#5a6966;
+  --bg:#f6f4ef;
+  --card:#ffffff;
+  --bd:#e4dfd4;
+  --bd-s:#cfc8b9;
+  --nav:#0d3b3c;
+  --nav-2:#145051;
+  --pri:#0f5c5c;
+  --pri-d:#0a4343;
+  --pri-l:#e5f2f1;
+  --accent:#df861d;
+  --saf:#8a4f00;
+  --saf-bg:#fff3df;
+  --bad:#b42318;
+  --bad-bg:#feeae8;
+  --r:14px;
+  --sh:0 4px 18px rgba(16,42,40,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Mukta",system-ui,sans-serif}
+h1,h2,h3{line-height:1.3}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+.mut{color:var(--mut);font-size:.9rem}
+
+input,select,textarea{
+  padding:10px 13px;border:1px solid var(--bd-s);border-radius:10px;
+  background:#fff;color:var(--ink);font:inherit;max-width:100%;
+  transition:border-color .16s,box-shadow .16s;
+}
+input:hover,select:hover,textarea:hover{border-color:#9bb0ad}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(15,92,92,.16);
+}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(15,92,92,.35);outline-offset:2px}
+button,.btn{
+  background:var(--pri);color:#fff;border:1px solid transparent;border-radius:10px;
+  padding:8px 16px;font:700 .92rem "Mukta",sans-serif;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  line-height:1.45;min-height:38px;
+  transition:background .16s,border-color .16s,transform .15s,box-shadow .15s;
+}
+button:hover,.btn:hover{background:var(--pri-d);transform:translateY(-1px)}
+button:active,.btn:active{transform:translateY(0)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.ghost{background:#fff;color:var(--pri);border-color:#cdd8d5}
+.ghost:hover{background:var(--pri-l);border-color:var(--pri);color:var(--pri-d)}
+.danger{background:#fff;color:var(--bad);border-color:#f0c2bd}
+.danger:hover{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+
+/* Gate screens */
+body:has(#s_app.hide){
+  background:radial-gradient(circle at 20% 20%,#155152 0%,#0b2f30 70%);
+  min-height:100vh;
+}
+.center{max-width:420px;margin:12vh auto 0;padding:0 16px}
+.gate{
+  background:var(--card);border-radius:18px;overflow:hidden;
+  box-shadow:0 28px 65px rgba(0,0,0,.38);
+  animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both;
+}
+.gate-top{
+  background:linear-gradient(130deg,var(--nav-2),var(--nav));
+  color:#fff;padding:24px 28px;display:flex;align-items:center;gap:14px;
+}
+.gate-mark{
+  width:46px;height:46px;flex:none;border-radius:13px;
+  background:linear-gradient(135deg,#f5cd7c,#df861d);color:#0f2e2e;
+  display:grid;place-items:center;
+}
+.gate-mark svg{width:25px;height:25px}
+.gate-top b{display:block;font-size:1.12rem}
+.gate-top span{font-size:.86rem;color:#c3dbd8}
+.gate-body{padding:26px 28px 28px}
+.gate-body h1{font-size:1.35rem;margin:0 0 6px}
+.gate-body p{margin:0 0 20px;color:var(--mut)}
+.gate-body #deniedWho{color:var(--ink);font-weight:700;word-break:break-all}
+.gate-btn{width:100%;padding:12px 16px;font-size:1rem}
+.gate-btn svg{width:19px;height:19px;flex:none}
+.gate-row{display:flex;gap:10px}
+.gate-row>*{flex:1 1 0}
+.gate-foot{
+  padding:13px 28px;background:#f7f5f0;border-top:1px solid var(--bd);
+  color:var(--mut);font-size:.82rem;display:flex;align-items:center;gap:8px;
+}
+.gate-foot svg{width:15px;height:15px;flex:none}
+.gate-load{padding:40px 28px;text-align:center;color:var(--mut)}
+.spin{
+  width:28px;height:28px;margin:0 auto 12px;border-radius:50%;
+  border:3px solid var(--bd);border-top-color:var(--pri);animation:spin .8s linear infinite;
+}
+
+/* App header */
+header{
+  background:var(--nav);color:#fff;position:sticky;top:0;z-index:20;
+  box-shadow:0 4px 18px rgba(0,0,0,.16);
+}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:66px;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,#f5cd7c,#df861d);color:#0f2e2e;
+  display:grid;place-items:center;flex:none;
+}
+.brand-mark svg{width:19px;height:19px}
+.brand small{
+  font-weight:700;font-size:.74rem;color:#ffe2a6;background:rgba(255,255,255,.12);
+  padding:2px 9px;border-radius:99px;margin-left:2px;
+}
+.who{display:flex;gap:12px;align-items:center;font-size:.9rem;color:#cde0de;flex-wrap:wrap}
+.who #who{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who a{color:#ffd88a;text-decoration:none;font-weight:600}
+.who a:hover{text-decoration:underline;color:#fff}
+.who .ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.32);padding:6px 13px}
+.who .ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0 20px}
+.stat{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
+  padding:14px 16px;box-shadow:var(--sh);border-top:3px solid var(--pri);
+  animation:fadeUp .35s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 40ms) backwards;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,42,40,.1)}
+.stat:nth-child(2){border-top-color:#0f7a53}
+.stat:nth-child(3){border-top-color:var(--accent)}
+.stat:nth-child(4){border-top-color:#667580}
+.stat:nth-child(5){border-top-color:#d99a00}
+.stat:nth-child(6){border-top-color:var(--bad)}
+.stat b{display:block;font-size:1.6rem;line-height:1.25;color:var(--ink)}
+.stat span{color:var(--mut);font-size:.86rem;font-weight:600}
+
+/* Tabs */
+.tabs{
+  display:flex;gap:5px;margin-bottom:16px;padding:5px;
+  background:#eae6dc;border-radius:13px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{
+  flex:0 0 auto;background:transparent;color:var(--mut);border:0;border-radius:9px;
+  padding:8px 15px;white-space:nowrap;box-shadow:none;
+}
+.tabs button:hover{background:rgba(255,255,255,.7);color:var(--ink);transform:none}
+.tabs button.on{background:#fff;color:var(--pri-d);box-shadow:0 2px 6px rgba(16,42,40,.12)}
+
+/* Search tools */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:1 1 240px}
+.tools select{flex:0 1 210px}
+
+/* Items */
+.item{
+  background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
+  padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh);
+  animation:fadeUp .3s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 35ms) backwards;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.item:hover{border-color:#c9d8d5;box-shadow:0 8px 24px rgba(16,42,40,.08)}
+.item strong{font-weight:700;font-size:1.04rem}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.price-pill{
+  font-size:.9rem;font-weight:700;color:var(--pri-d);
+  background:var(--pri-l);padding:3px 11px;border-radius:999px;
+}
+.tag{
+  display:inline-block;font-size:.78rem;background:#f1efe9;color:#394846;
+  border-radius:999px;padding:2px 10px;margin:4px 5px 2px 0;font-weight:600;
+  border:1px solid #e5e0d5;
+}
+.feat{background:var(--saf-bg);color:var(--saf);border-color:#f3d296}
+.item label{display:block;margin:12px 0 4px;font-size:.88rem;color:var(--mut);font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #efece5}
+.empty{
+  text-align:center;color:var(--mut);padding:40px 14px;background:var(--card);
+  border:1px dashed var(--bd-s);border-radius:var(--r);font-weight:500;
+}
+
+/* Toast */
+#note{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;
+  background:#122d2c;color:#fff;padding:11px 20px;border-radius:12px;
+  max-width:90vw;box-shadow:0 12px 32px rgba(0,0,0,.3);font-weight:600;
+  animation:toast .22s cubic-bezier(.22,1,.36,1);
+}
+#note[data-type="ok"]{background:#0d6346}
+#note[data-type="err"]{background:#9b2218}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .center{margin-top:7vh}
+  .bar{padding:8px 0}
+  .who{width:100%;justify-content:space-between}
+  .who #who{max-width:55vw}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 14px}
+  .stat{padding:11px 12px}
+  .stat b{font-size:1.35rem}
+  .item{padding:14px}
+  .acts>*{flex:1 1 auto}
+  .tools select{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="s_loading" class="center">
+  <div class="gate">
+    <div class="gate-load">
+      <div class="spin" aria-hidden="true"></div>
+      <p style="margin:0">लोड होत आहे…</p>
+    </div>
+  </div>
+</section>
+
+<section id="s_login" class="center hide">
+  <div class="gate">
+    <div class="gate-top">
+      <div class="gate-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+      </div>
+      <div>
+        <b data-brand>Room Finder</b>
+        <span>व्यवस्थापक पोर्टल</span>
+      </div>
+    </div>
+    <div class="gate-body">
+      <h1>Admin login</h1>
+      <p>हे पान फक्त अधिकृत व्यवस्थापकांसाठी आहे. तुमच्या Google खात्याने login करा.</p>
+      <button id="loginBtn" class="gate-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#fff" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.6 4.1-5.35 4.1a6 6 0 1 1 0-12c1.9 0 3.17.8 3.9 1.5l2.66-2.57C17.9 3.5 15.2 2.4 12 2.4a9.6 9.6 0 1 0 0 19.2c5.54 0 9.2-3.9 9.2-9.38 0-.63-.07-1.1-.15-1.12z"/>
+        </svg>
+        Google ने login करा
+      </button>
+    </div>
+    <div class="gate-foot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+      </svg>
+      सुरक्षित प्रवेश, फक्त अधिकृत खात्यांसाठी
+    </div>
+  </div>
+</section>
+
+<section id="s_denied" class="center hide">
+  <div class="gate">
+    <div class="gate-top">
+      <div class="gate-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>
+        </svg>
+      </div>
+      <div>
+        <b data-brand>Room Finder</b>
+        <span>व्यवस्थापक पोर्टल</span>
+      </div>
+    </div>
+    <div class="gate-body">
+      <h1>प्रवेश नाही</h1>
+      <p><span id="deniedWho"></span> या खात्याला admin अधिकार नाहीत. योग्य खात्याने login करा.</p>
+      <div class="gate-row">
+        <button class="ghost" id="logoutBtn2">Logout</button>
+        <a class="btn ghost" href="./">वेबसाइटवर जा</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="s_app" class="hide">
+  <header><div class="wrap bar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        </svg>
+      </span>
+      <span data-brand>Room Finder</span><small>Admin</small>
+    </div>
+    <div class="who"><span id="who"></span><a href="./">वेबसाइट पहा</a><button class="ghost" id="logoutBtn">Logout</button></div>
+  </div></header>
+  <main class="wrap" style="padding-bottom:40px">
+    <div class="stats" id="stats"></div>
+    <div class="tabs" role="tablist">
+      <button type="button" id="t_req" class="on">Featured विनंत्या</button>
+      <button type="button" id="t_rooms">सर्व रूम</button>
+      <button type="button" id="t_status">Room Status</button>
+      <button type="button" id="t_payment">Payment Settings</button>
+      <button type="button" id="t_rep">तक्रारी</button>
+      <button type="button" id="t_fee">शुल्क</button>
+    </div>
+    <div id="tools" class="tools hide">
+      <input id="aq" placeholder="शहर, एरिया, मालकाचे नाव किंवा नंबर शोधा" aria-label="शोध">
+      <select id="af" aria-label="स्थिती"><option value="all">सर्व</option><option value="featured">Featured</option><option value="hidden">निष्क्रिय / लपवलेल्या</option><option value="rented">भाड्याने गेलेल्या</option></select>
+    </div>
+    <div id="status-tools" class="tools hide">
+      <input id="statusSearch" placeholder="शहर, एरिया, मालकाचे नाव किंवा नंबर शोधा" aria-label="Room शोध">
+      <select id="statusFilter" aria-label="Room status"><option value="all">सर्व रूम</option><option value="available">उपलब्ध (Available)</option><option value="rented">भाड्याने गेलेल्या (Rented)</option><option value="inactive">निष्क्रिय (Inactive)</option></select>
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<div id="note" class="hide" role="alert"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+<script src="admin-status-payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+:root{
+  --ok:#0f7a53;
+  --ok-bg:#e3f6ee;
+  --bad:#b42318;
+  --bad-bg:#feeae8;
+  --off:#52606d;
+  --off-bg:#edf1f4;
+  --warn:#8a5300;
+  --warn-bg:#fff5de;
+  --warn-bd:#f0ca72;
+}
+.payment-off-banner{
+  display:flex;align-items:center;gap:10px;
+  background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);
+  border-radius:12px;padding:12px 16px;margin:0 0 18px;font-weight:600;
+  font-size:.94rem;box-shadow:0 4px 14px rgba(138,83,0,.07);
+  animation:rfFadeUp .35s ease backwards;
+}
+.payment-off-banner:before{
+  content:"★";display:grid;place-items:center;width:24px;height:24px;flex:none;
+  border-radius:50%;background:#f7c95e;color:#4a2e00;font-size:.82rem;
+}
+.room-status-badge{
+  display:inline-flex;align-items:center;gap:6px;width:fit-content;
+  border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;
+  margin:4px 6px 4px 0;letter-spacing:.01em;
+}
+.room-status-badge:before{
+  content:"";width:7px;height:7px;border-radius:50%;background:currentColor;
+}
+.room-status-available{background:var(--ok-bg);color:var(--ok)}
+.room-status-available:before{animation:rfPulse 2.1s ease-in-out infinite}
+.room-status-rented{background:var(--bad-bg);color:var(--bad)}
+.room-status-inactive{background:var(--off-bg);color:var(--off)}
+
+.payment-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 16px;margin-top:12px;border-radius:12px;
+  background:#f7faf9;border:1px solid #d9e4e2;
+}
+.payment-toggle{position:relative;width:54px;height:30px;display:inline-block;flex:none}
+.payment-toggle input{opacity:0;width:0;height:0}
+.payment-toggle span{
+  position:absolute;cursor:pointer;inset:0;background:#b7c3c9;
+  border-radius:999px;transition:background .22s ease,box-shadow .22s ease;
+}
+.payment-toggle span:before{
+  content:"";position:absolute;width:22px;height:22px;left:4px;top:4px;
+  background:#fff;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.18);
+  transition:transform .24s cubic-bezier(.34,1.56,.64,1);
+}
+.payment-toggle input:focus-visible+span{box-shadow:0 0 0 3px rgba(15,92,92,.22)}
+.payment-toggle input:checked+span{background:var(--ok)}
+.payment-toggle input:checked+span:before{transform:translateX(24px)}
+.status-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+@keyframes rfPulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.82)}
+}
+@keyframes rfFadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .room-status-available:before,.payment-off-banner{animation:none!important}
+}

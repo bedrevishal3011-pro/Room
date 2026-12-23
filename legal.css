@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ef;color:#162322;font:400 16px/1.75 "Mukta",system-ui,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+header{background:#ffffff;border-bottom:1px solid #e4dfd4;padding:15px 0;position:sticky;top:0;z-index:10}
+.brand{font-weight:800;font-size:1.15rem;color:#0f5c5c;text-decoration:none}
+main{padding:12px 0 32px}
+h1{font-size:1.7rem;margin:24px 0 4px;color:#0a4343}
+h2{font-size:1.14rem;margin:26px 0 6px;color:#0f5c5c}
+.mut{color:#5a6966;font-size:.92rem;margin:0 0 10px}
+ul{padding-left:20px}
+li{margin:5px 0}
+a{color:#0f5c5c;font-weight:600}
+a:hover{color:#0a4343}
+.draft{background:#fff3df;color:#8a4f00;border:1px solid #f0ca72;border-radius:10px;padding:10px 14px;margin-top:18px;font-weight:600}
+.todo{background:#fff3df;color:#8a4f00;padding:1px 6px;border-radius:5px}
+footer{border-top:3px solid #df861d;background:#0d2c2d;color:#d2e3e1;padding:20px 0;font-size:.92rem;margin-top:24px}
+footer a{color:#ffd88a;margin-right:16px;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
